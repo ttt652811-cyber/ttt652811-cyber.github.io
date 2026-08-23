@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعمل العاشر: محلول كالامين | مختبر الصيدلانيات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25);
+            border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .navbar a,
+        .dropdown .dropbtn {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 8px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .navbar a:hover,
+        .dropdown:hover .dropbtn {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1e1b4b;
+            min-width: 220px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .dropdown-content a {
+            color: #f1f5f9;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 58, 138, 0.82)), url('banner.svg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4.5rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            margin-bottom: 40px;
+        }
+
+        .hero-section h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-section p {
+            font-size: 1.15rem;
+            margin-top: 15px;
+            color: #93c5fd;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h2 {
+            color: #1e3a8a;
+            border-bottom: 3px solid #f1f5f9;
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card h2 i {
+            color: #2563eb;
+        }
+
+        /* الإطار الخارجي للصورة */
+        .product-image-box {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        /* الصورة الداخلية تملأ المربع تماماً بدون فراغات */
+        .product-image-box img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            max-width: none !important;
+            max-height: none !important;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .ingredients-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .ingredients-table th,
+        .ingredients-table td {
+            padding: 15px 20px;
+            text-align: right;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .ingredients-table th {
+            background: #1e3a8a;
+            color: white;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .ingredients-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .ingredients-table td {
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border-right: 5px solid #2563eb;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-number {
+            background: #2563eb;
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin: 0 0 5px 0;
+            color: #1e3a8a;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .step-content p {
+            margin: 0;
+            color: #475569;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .sub-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 5px solid #2563eb;
+        }
+
+        .sub-card h3 {
+            margin-top: 0;
+            color: #1e3a8a;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sub-card ul {
+            padding-right: 20px;
+            margin: 10px 0 0 0;
+            color: #475569;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .sub-card ul li {
+            margin-bottom: 8px;
+        }
+
+        .back-btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-main {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-main:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        footer {
+            width: 100%;
+            background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 60px;
+            font-size: 1rem;
+            border-top: 4px solid #38bdf8;
+            font-weight: 500;
+            box-sizing: border-box;
+            box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        footer span {
+            color: #ffffff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+
+        <div class="dropdown">
+            <button class="dropbtn"><i class="fa-solid fa-flask"></i> التجارب والمعامل <i
+                    class="fa-solid fa-caret-down"></i></button>
+            <div class="dropdown-content">
+              <a href="lab1.html" style="background-color: #2563eb; color: white;"><i class="fa-solid fa-vial"></i>
+                    المعمل 2</a>
+                <a href="lab2.html"><i class="fa-solid fa-vial"></i>المعمل 3</a>
+                <a href="lab3.html"><i class="fa-solid fa-vial"></i> المعمل 4</a>
+                <a href="lab4.html"><i class="fa-solid fa-vial"></i> المعمل 5</a>
+                <a href="lab5.html"><i class="fa-solid fa-vial"></i> المعمل 6</a>
+                <a href="lab6.html"><i class="fa-solid fa-vial"></i> المعمل 7</a>
+                <a href="lab7.html"><i class="fa-solid fa-vial"></i> المعمل 8</a>
+                <a href="lab8.html"><i class="fa-solid fa-vial"></i> المعمل 9</a>
+                <a href="lab9.html"><i class="fa-solid fa-vial"></i> المعمل 10</a>
+                <a href="lab10.html"><i class="fa-solid fa-vial"></i> المعمل 11</a>
+                <a href="lab11.html"><i class="fa-solid fa-vial"></i> المعمل 12</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section">
+        <h1>المعمل العاشر: محلول كالامين</h1>
+        <p>Calamine Lotion B.P.</p>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h2><i class="fa-solid fa-pills"></i> اسم المستحضر والتعريف</h2>
+            <p style="font-size: 1.15rem; font-weight: 700; color: #1e3a8a; margin-top: 10px;">
+                محلول كالامين - Calamine Lotion B.P.
+            </p>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-image"></i> الصورة البصرية للمنتج الشكل النهائي</h2>
+            <p style="color: #475569; font-weight: 500;">
+                عبوة زجاجية أو بلاستيكية تحتوي على لوشن وردي اللون، مع ملصق تحذيري أحمر يوضح أنه للاستخدام الخارجي فقط،
+                وعلبة خارجية توضح تفاصيل الدواء.
+            </p>
+            <div class="product-image-box">
+                <img src="lab9-product.jpg" alt="صورة المنتج النهائي لمحلول كالامين">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-scale-balanced"></i> المكونات والتركيبة (لـ 1000 مل)</h2>
+            <table class="ingredients-table">
+                <thead>
+                    <tr>
+                        <th>المكون (اسم المادة العلمية)</th>
+                        <th>الكمية المقررة</th>
+                        <th>الوصف والوظيفة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Calamine</strong></td>
+                        <td>150 g</td>
+                        <td>كالامين (مادة فعالة مهدئة ومطهرة خفيفة)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Zinc Oxide</strong></td>
+                        <td>50 g</td>
+                        <td>أكسيد الزنك (مادة قابضة وواقية للجلد)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Bentonite</strong></td>
+                        <td>30 g</td>
+                        <td>بينتونيت (عامل معلق ومثبت)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Sodium Citrate</strong></td>
+                        <td>5 g</td>
+                        <td>سيترات الصوديوم (مادة مساعدة ومثبتة للمستحلب)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Liquefied Phenol</strong></td>
+                        <td>5 ml</td>
+                        <td>فينول مسال (مادة حافظة ومضادة للحكة)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Glycerol</strong></td>
+                        <td>50 ml</td>
+                        <td>جلسرين (مرطب وعامل مساعد للخلط)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Water</strong></td>
+                        <td>حتى 1000 مل</td>
+                        <td>ماء نقي كوسط ناقل (Vehicle)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-list-check"></i> طريقة التحضير في المعمل</h2>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>إذابة سيترات الصوديوم</h4>
+                        <p>تُذاب سيترات الصوديوم في حوالي 35.44 مل من الماء (حوالي ثلاثة أرباع كمية الماء المطلوبة) داخل
+                            الكأس.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>خلط المواد الصلبة</h4>
+                        <p>يتم طحن وخلط الكالامين، أكسيد الزنك، والبينتونيت معاً في الهاون (المهدشة) للحصول على مسحوق
+                            متجانس.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>المزج بالجلسرين</h4>
+                        <p>يُضاف الجلسرين إلى مسحوق المكونات في الهاون ويُخلط جيداً باستخدام المدقة لتكوين معجون ناعم.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>إضافة محلول السيترات</h4>
+                        <p>يُضاف محلول سيترات الصوديوم تدريجياً إلى الهاون على دفعات صغيرة مع الاستمرار في الخلط حتى
+                            يصبح الخليط قابل للسكب.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>النقل والقياس</h4>
+                        <p>يُنقل الخليط إلى مخبار مدرج، ويُضاف الفينول المسال، ثم يُقاس الحجم لتحديد الكمية المتبقية.
+                        </p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h4>الخطوة النهائية والتعبئة</h4>
+                        <p>يُنقل الخليط إلى زجاجة الحفظ، وتُغسل الأدوات المستخدمة بالكمية المتبقية من الماء وتُضاف إلى
+                            الزجاجة، ثم يُلصق الملصق المناسب عليها.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="sub-card">
+                <h3><i class="fa-solid fa-stethoscope"></i> الاستخدامات الطبية والدواعي</h3>
+                <ul>
+                    <li>علاج تهيج الجلد البسيط مثل لدغات الحشرات، الجدري المائي، والطفح الجلدي.</li>
+                    <li>توفير التهدئة والتخفيف من حروق الشمس.</li>
+                    <li>التعامل مع الحساسية الجلدية الخفيفة والحكة.</li>
+                </ul>
+            </div>
+
+            <div class="sub-card">
+                <h3><i class="fa-solid fa-box-archive"></i> ظروف الحفظ والصلاحية</h3>
+                <ul>
+                    <li><strong>ظروف الحفظ:</strong> يُحفظ في مكان بارد وجاف بعيداً عن متناول الأطفال.</li>
+                    <li><strong>تعليمات الملصق (Label):</strong>
+                        <ul style="margin-top: 5px;">
+                            <li><span style="color: #dc2626; font-weight: 700;">For External Use Only</span> (للاستخدام
+                                الخارجي فقط)</li>
+                            <li>Calamine Lotion B.P.</li>
+                            <li><span style="font-weight: 700;">Shake well before use</span> (يُرج جيداً قبل الاستخدام)
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="back-btn-container">
+            <a href="index.html" class="btn-main"><i class="fa-solid fa-arrow-right"></i> العودة إلى الصفحة الرئيسية</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - مشروع مختبر الصيدلانيات | <span>جامعة العلوم والتكنولوجيا</span></p>
+    </footer>
+
+</body>
+
+</html>

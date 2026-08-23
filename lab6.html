@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المعمل السابع: ماء الكافور | مختبر الصيدلانيات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f8fafc;
+            margin: 0;
+            padding: 0;
+            color: #1e293b;
+            direction: rtl;
+            text-align: right;
+        }
+
+        .navbar {
+            background: linear-gradient(135deg, #1e1b4b 0%, #312e81 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            padding: 14px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25);
+            border-bottom: 2px solid rgba(56, 189, 248, 0.25);
+        }
+
+        .navbar a,
+        .dropdown .dropbtn {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.05rem;
+            padding: 8px 18px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .navbar a:hover,
+        .dropdown:hover .dropbtn {
+            background-color: #2563eb;
+            color: white;
+            box-shadow: 0 0 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: #1e1b4b;
+            min-width: 220px;
+            box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            overflow: hidden;
+            z-index: 1001;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .dropdown-content a {
+            color: #f1f5f9;
+            padding: 12px 16px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 0;
+        }
+
+        .dropdown-content a:hover {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.88), rgba(30, 58, 138, 0.82)), url('banner.svg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 4.5rem 1.5rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.25);
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            margin-bottom: 40px;
+        }
+
+        .hero-section h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-section p {
+            font-size: 1.15rem;
+            margin-top: 15px;
+            color: #93c5fd;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto 50px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 35px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h2 {
+            color: #1e3a8a;
+            border-bottom: 3px solid #f1f5f9;
+            padding-bottom: 15px;
+            margin-top: 0;
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card h2 i {
+            color: #2563eb;
+        }
+
+        /* الإطار الخارجي للصورة */
+        .product-image-box {
+            position: relative;
+            width: 100%;
+            height: 360px;
+            padding: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border: 2px solid #cbd5e1;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        /* الصورة الداخلية تملأ المربع تماماً بدون فراغات */
+        .product-image-box img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            max-width: none !important;
+            max-height: none !important;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .ingredients-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        }
+
+        .ingredients-table th,
+        .ingredients-table td {
+            padding: 15px 20px;
+            text-align: right;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .ingredients-table th {
+            background: #1e3a8a;
+            color: white;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .ingredients-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .ingredients-table td {
+            color: #334155;
+            font-weight: 500;
+        }
+
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 12px;
+            border-right: 5px solid #2563eb;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-number {
+            background: #2563eb;
+            color: white;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content h4 {
+            margin: 0 0 5px 0;
+            color: #1e3a8a;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .step-content p {
+            margin: 0;
+            color: #475569;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .sub-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 25px;
+            border-radius: 12px;
+            border-top: 5px solid #2563eb;
+        }
+
+        .sub-card h3 {
+            margin-top: 0;
+            color: #1e3a8a;
+            font-size: 1.15rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sub-card ul {
+            padding-right: 20px;
+            margin: 10px 0 0 0;
+            color: #475569;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        .sub-card ul li {
+            margin-bottom: 8px;
+        }
+
+        .back-btn-container {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .btn-main {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn-main:hover {
+            background: #1d4ed8;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+        }
+
+        footer {
+            width: 100%;
+            background: linear-gradient(135deg, #312e81 0%, #1e1b4b 100%);
+            color: #cbd5e1;
+            text-align: center;
+            padding: 35px 20px;
+            margin-top: 60px;
+            font-size: 1rem;
+            border-top: 4px solid #38bdf8;
+            font-weight: 500;
+            box-sizing: border-box;
+            box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        footer span {
+            color: #ffffff;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <a href="index.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+
+        <div class="dropdown">
+            <button class="dropbtn"><i class="fa-solid fa-flask"></i> التجارب والمعامل <i
+                    class="fa-solid fa-caret-down"></i></button>
+            <div class="dropdown-content">
+               <a href="lab1.html" style="background-color: #2563eb; color: white;"><i class="fa-solid fa-vial"></i>
+                    المعمل 2</a>
+                <a href="lab2.html"><i class="fa-solid fa-vial"></i>المعمل 3</a>
+                <a href="lab3.html"><i class="fa-solid fa-vial"></i> المعمل 4</a>
+                <a href="lab4.html"><i class="fa-solid fa-vial"></i> المعمل 5</a>
+                <a href="lab5.html"><i class="fa-solid fa-vial"></i> المعمل 6</a>
+                <a href="lab6.html"><i class="fa-solid fa-vial"></i> المعمل 7</a>
+                <a href="lab7.html"><i class="fa-solid fa-vial"></i> المعمل 8</a>
+                <a href="lab8.html"><i class="fa-solid fa-vial"></i> المعمل 9</a>
+                <a href="lab9.html"><i class="fa-solid fa-vial"></i> المعمل 10</a>
+                <a href="lab10.html"><i class="fa-solid fa-vial"></i> المعمل 11</a>
+                <a href="lab11.html"><i class="fa-solid fa-vial"></i> المعمل 12</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="hero-section">
+        <h1>المعمل السابع: ماء الكافور</h1>
+        <p>Camphor Water (Oral / Aromatic Solution)</p>
+    </div>
+
+    <div class="container">
+
+        <div class="card">
+            <h2><i class="fa-solid fa-pills"></i> اسم المستحضر والتعريف</h2>
+            <p style="font-size: 1.15rem; font-weight: 700; color: #1e3a8a; margin-top: 10px;">
+                ماء الكافور (محلول فموي بسيط / عطري) - Camphor Water
+            </p>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-image"></i> الصورة البصرية للمنتج الشكل النهائي</h2>
+            <p style="color: #475569; font-weight: 500;">
+                عبوة زجاجية نظيفة ذات لون كهرماني (عنبرية) تحتوي على محلول عطري صاف، يرافقها ملصق توضيحي وبيانات صحيحة
+                تشمل تنبيهات الحفظ.
+            </p>
+            <div class="product-image-box">
+                <img src="lab6-product.jpg" alt="صورة المنتج النهائي لماء الكافور">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-scale-balanced"></i> المكونات (Formula for 100 ml)</h2>
+            <table class="ingredients-table">
+                <thead>
+                    <tr>
+                        <th>المكون (اسم المادة العلمية)</th>
+                        <th>الكمية المقررة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Camphor</strong> (الكافور)</td>
+                        <td>0.1 جرام</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Alcohol 95%</strong> (كحول 95%)</td>
+                        <td>0.5 ملليلتر</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Purified Water</strong> (ماء منقى)</td>
+                        <td>يُكمل إلى 100 ملليلتر</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2><i class="fa-solid fa-list-check"></i> طريقة التحضير في المعمل</h2>
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>الوزن والإذابة الأولية</h4>
+                        <p>يُزن 0.1 جرام من الكافور المطحون جيداً بدقة، ثم يُذاب في 0.5 مل من الكحول (95%) داخل كأس
+                            زجاجي صغير، ويُقلب برفق حتى يذوب تماماً.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>الإضافة التدريجية للماء</h4>
+                        <p>يُضاف محلول الكافور والكحول تدريجياً إلى حوالي 80 مل من الماء المنقى، مع الرج جيداً بعد كل
+                            إضافة.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>تنبيه هام للخلط</h4>
+                        <p>لا يجب إضافة الماء المنقى إلى محلول الكافور الكحولي دفعة واحدة أو بشكل عكسي؛ لكي لا يترسب
+                            الكافور بالكامل ولا يذوب بسهولة عند الرج.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>الترشيح وتعديل الحجم</h4>
+                        <p>يُرشح المحلول للتخلص من أي جزيئات غير ذائبة باستخدام مرشح قطني، ثم يُعدل الحجم النهائي ليصبح
+                            100 مل بإضافة الماء المنقى.</p>
+                    </div>
+                </div>
+                <div class="step-item">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h4>التعبئة والملصق</h4>
+                        <p>يُنقل المحلول إلى زجاجة نظيفة ذات لون كهرماني (عنبرية) وتُلصق البيانات بشكل صحيح.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="sub-card">
+                <h3><i class="fa-solid fa-stethoscope"></i> الاستخدامات الطبية والدواعي</h3>
+                <ul>
+                    <li><strong>طارد خفيف للغازات (Mild carminative):</strong> يُستخدم في حالات الانتفاخ.</li>
+                    <li><strong>عامل منكه (Flavoring agent):</strong> يُضاف للمسوغات والأقترابات الفموية السائلة لتحسين
+                        الطعم.</li>
+                    <li><strong>مطهر خفيف:</strong> للقناة الهضمية (Mild antiseptic for the alimentary canal).</li>
+                    <li><strong>مُسهل للإفرازات (Expectorant):</strong> يُستخدم أحياناً كمقشع.</li>
+                </ul>
+            </div>
+
+            <div class="sub-card">
+                <h3><i class="fa-solid fa-box-archive"></i> ظروف الحفظ والصلاحية</h3>
+                <ul>
+                    <li><strong>ظروف الحفظ:</strong> يُحفظ في عبوات محكمة الإغلاق، مقاومة للضوء (زجاج عنبركي)، في مكان
+                        بارد لمنع تطاير الكافور.</li>
+                    <li><strong>تنبيهات الملصق:</strong> يجب كتابة عبارة "PROTECT FROM SUNLIGHT" و "NOT FOR INJECTION"
+                        على الملصق.</li>
+                    <li><strong>الصلاحية:</strong> مدة صلاحية الماء العطري تقريباً سنة واحدة (About one year).</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="back-btn-container">
+            <a href="index.html" class="btn-main"><i class="fa-solid fa-arrow-right"></i> العودة إلى الصفحة الرئيسية</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة © 2026 - مشروع مختبر الصيدلانيات | <span>جامعة العلوم والتكنولوجيا</span></p>
+    </footer>
+
+</body>
+
+</html>
